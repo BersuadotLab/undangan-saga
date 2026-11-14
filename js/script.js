@@ -161,4 +161,29 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }, 1000);
 
+    const bgMusic = document.getElementById('bg-music');
+
+    if (bgMusic) {
+
+        let playPromise = bgMusic.play();
+
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+
+            }).catch(error => {
+
+                const putarMusik = function() {
+                    bgMusic.play();
+
+                    document.body.removeEventListener('click', putarMusik);
+                    document.body.removeEventListener('touchstart', putarMusik);
+                    window.removeEventListener('scroll', putarMusik);
+                };
+
+                document.body.addEventListener('click', putarMusik);
+                document.body.addEventListener('touchstart', putarMusik);
+                window.addEventListener('scroll', putarMusik, { passive: true });
+            });
+        }
+    }
 });
