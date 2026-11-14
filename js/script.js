@@ -161,9 +161,14 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }, 1000);
 
+
     const bgMusic = document.getElementById('bg-music');
 
     if (bgMusic) {
+        
+
+        bgMusic.volume = 0.5;
+        
 
         let playPromise = bgMusic.play();
 
