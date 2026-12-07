@@ -162,33 +162,56 @@ document.addEventListener("DOMContentLoaded", function() {
     }, 1000);
 
 
+    // (Biarkan kode hitung mundur di atas sampai baris "}, 1000);" tetap utuh)
+    // PASTE KODE INI TEPAT DI BAWAH "}, 1000);" SAMPAI PALING AKHIR FILE:
+
+    // ==========================================
+    // 6 & 7. ANIMASI AMPLOP, GALERI & MUSIK
+    // ==========================================
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const galleryModal = document.getElementById('galleryModal');
+    const closeGallery = document.getElementById('closeGallery');
+    const storyWrapper = document.querySelector('.story-wrapper');
     const bgMusic = document.getElementById('bg-music');
 
     if (bgMusic) {
-        
-
-        bgMusic.volume = 0.5;
-        
-
-        let playPromise = bgMusic.play();
-
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-
-            }).catch(error => {
-
-                const putarMusik = function() {
-                    bgMusic.play();
-
-                    document.body.removeEventListener('click', putarMusik);
-                    document.body.removeEventListener('touchstart', putarMusik);
-                    window.removeEventListener('scroll', putarMusik);
-                };
-
-                document.body.addEventListener('click', putarMusik);
-                document.body.addEventListener('touchstart', putarMusik);
-                window.addEventListener('scroll', putarMusik, { passive: true });
-            });
-        }
+        bgMusic.volume = 0.5; // Volume 50%
     }
+
+    if (envelopeBtn && galleryModal && closeGallery) {
+        envelopeBtn.addEventListener('click', function() {
+            // 1. Buka tutup amplop & keluarkan surat love
+            envelopeBtn.classList.add('open');
+
+            // 2. Langsung nyalakan lagu begitu amplop diklik
+            if (bgMusic) {
+                bgMusic.play().catch(error => console.log('Audio gagal diputar:', error));
+            }
+
+            // 3. Tunggu 650ms sampai surat keluar, lalu buka layar penuh galeri
+            setTimeout(() => {
+                if (storyWrapper) {
+                    storyWrapper.scrollTop = 0; // Selalu mulai dari atas
+                }
+                galleryModal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }, 650);
+        });
+
+        // Tutup galeri, matikan musik, & kembalikan amplop tertutup
+        closeGallery.addEventListener('click', function() {
+            galleryModal.classList.remove('show');
+            document.body.style.overflow = '';
+
+            if (bgMusic) {
+                bgMusic.pause();
+                bgMusic.currentTime = 0; // Reset lagu ke awal saat ditutup
+            }
+
+            setTimeout(() => {
+                envelopeBtn.classList.remove('open');
+            }, 300);
+        });
+    }
+
 });

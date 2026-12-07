@@ -574,3 +574,261 @@ body {
         border-right: 1px solid rgba(247, 224, 163, 0.2);
     }
 }
+
+/* ==========================================
+   ANIMASI AMPLOP & GALERI LOVE JOURNEY
+   ========================================== */
+.love-journey-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.envelope-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    margin: 35px 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Badan Amplop */
+.envelope {
+    position: relative;
+    width: 110px;
+    height: 75px;
+    background-color: #5a151b;
+    border: 3px solid #f7e0a3;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:active .envelope {
+    transform: scale(0.95);
+}
+
+/* Kertas Surat di Dalam Amplop */
+.envelope-letter {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: 84px;
+    height: 60px;
+    background-color: #f7e0a3;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    transition: transform 0.5s ease 0.2s;
+}
+
+.heart-icon {
+    color: #721c24;
+    font-size: 28px;
+}
+
+/* Kantong Depan Amplop */
+.envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #721c24;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 0 0 3px 3px;
+}
+
+/* Tutup Atas Amplop */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f7e0a3;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transform-origin: top;
+    z-index: 4;
+    transition: transform 0.4s ease;
+}
+
+/* Kondisi Saat Amplop Diklik (Terbuka) */
+.envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-letter {
+    transform: translateY(-45px);
+}
+
+.envelope-text {
+    color: #ffffff;
+    font-size: 14px;
+    margin-top: 18px;
+    letter-spacing: 0.5px;
+}
+
+/* Layar Penuh Galeri (Modal dikunci agar tidak ikut scroll) */
+.gallery-modal {
+    position: fixed;
+    inset: 0;
+    background-color: #721c24;
+    z-index: 99999;
+    overflow: hidden;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.3);
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-modal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Tombol Silang (Tetap menempel di pojok kanan atas saat scroll) */
+.close-gallery {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: #f7e0a3;
+    color: #721c24;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 100000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Wrapper Konten Story (Bagian ini yang di-scroll) */
+.story-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.story-section {
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.story-section.first-section {
+    padding-top: 65px;
+}
+
+.story-section.maroon {
+    background-color: #721c24;
+    color: #f4f1ea;
+}
+
+.story-section.cream {
+    background-color: #f4f1ea;
+    color: #721c24;
+}
+
+/* Judul Atas */
+.story-subtitle {
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin: 0 0 4px;
+    color: #f4f1ea;
+    font-weight: 400;
+}
+
+.story-title {
+    font-family: 'Great Vibes', cursive;
+    color: #f7e0a3;
+    font-size: 52px;
+    margin: 0 0 32px;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+/* Pengaturan Gambar Ilustrasi */
+.story-img-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    max-width: 420px;
+    margin: 0 auto 24px;
+}
+
+.story-img-row img {
+    width: 48%;
+    height: auto;
+    object-fit: contain;
+}
+
+.story-img-single {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    margin: 0 auto 24px;
+}
+
+/* Teks Cerita */
+.story-caption {
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Pembatas Gelombang SVG */
+.wave-divider {
+    width: 100%;
+    line-height: 0;
+    margin-top: -1px; /* Mencegah garis celah tipis di layar HP */
+    margin-bottom: -1px;
+}
+
+.wave-divider.bg-maroon {
+    background-color: #721c24;
+}
+
+.wave-divider.bg-cream {
+    background-color: #f4f1ea;
+}
+
+.wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 60px; /* Bisa diubah (misal 50px - 80px) untuk mengatur lengkungan */
+}
+
+.story-block {
+    margin-bottom: 45px;
+}
+
+.story-block:last-child {
+    margin-bottom: 0;
+}
+
+.story-gallery-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.story-gallery-stack .story-img-single {
+    margin: 0;
+}
